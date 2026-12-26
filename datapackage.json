@@ -1,0 +1,374 @@
+{
+  "name": "financial-stress-index",
+  "title": "Financial Stress Index, Daily",
+  "description": "Stress in world financial markets was above average on just one day of 2026, 30 March, up to 23 December, even as oil hit $138. The US Treasury's daily index since 2000, by cause and region.",
+  "keywords": [
+    "financial stress index",
+    "OFR FSI",
+    "market stress",
+    "financial crisis data",
+    "credit spreads",
+    "market volatility",
+    "systemic risk"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Treasury, Office of Financial Research: OFR Financial Stress Index",
+      "path": "https://www.financialresearch.gov/financial-stress-index/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Stress in world financial markets by day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Business day."
+          },
+          {
+            "name": "index",
+            "type": "number",
+            "description": "Overall stress. 0 is the average, above 0 is more stress than average, below 0 less."
+          },
+          {
+            "name": "credit",
+            "type": "number",
+            "description": "Part of the index due to the extra interest that riskier borrowers pay."
+          },
+          {
+            "name": "share_prices",
+            "type": "number",
+            "description": "Part due to share prices compared with company earnings."
+          },
+          {
+            "name": "safe_assets",
+            "type": "number",
+            "description": "Part due to demand for safe investments, such as government bonds and gold."
+          },
+          {
+            "name": "funding",
+            "type": "number",
+            "description": "Part due to how easily banks and firms can borrow for short periods."
+          },
+          {
+            "name": "volatility",
+            "type": "number",
+            "description": "Part due to how much prices are swinging."
+          },
+          {
+            "name": "united_states",
+            "type": "number",
+            "description": "Part of the index due to the United States."
+          },
+          {
+            "name": "other_advanced_economies",
+            "type": "number",
+            "description": "Part due to other advanced economies, mainly the euro area and Japan."
+          },
+          {
+            "name": "emerging_markets",
+            "type": "number",
+            "description": "Part due to emerging markets."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "index",
+      "title": "Financial markets stayed calm in 2026: stress was above average on just one day, 30 March",
+      "description": "The Office of Financial Research's stress index each business day since 2000. Zero is the average level. It peaked at 29 on 10 October 2008, reached 10 in March 2020, and stood at minus 2.3 on 23 December 2026.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#9ca3af",
+              "strokeWidth": 1
+            },
+            "data": {
+              "values": [
+                {
+                  "z": 0
+                }
+              ]
+            },
+            "encoding": {
+              "y": {
+                "field": "z",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stress index, 0 = average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "nice": true
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "toNumber(datum.index)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.7,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stress index, 0 = average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Day",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Stress index",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2008-10-10'"
+              },
+              {
+                "calculate": "toNumber(datum.index)",
+                "as": "v"
+              },
+              {
+                "calculate": "'October 2008: 29'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 8,
+              "dy": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stress index, 0 = average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-03-19'"
+              },
+              {
+                "calculate": "toNumber(datum.index)",
+                "as": "v"
+              },
+              {
+                "calculate": "'March 2020: 10'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stress index, 0 = average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.index)",
+                "as": "v"
+              },
+              {
+                "calculate": "format(datum.v,'.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Stress index, 0 = average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
