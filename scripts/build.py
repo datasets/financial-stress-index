@@ -33,6 +33,7 @@ f = ROOT / 'data' / 'daily.csv'
 old = {r['date']: r for r in csv.DictReader(open(f))} if f.exists() else {}
 assert not set(old) - set(ds), 'published days gone'
 moved = [abs(float(r['index']) - float(old[r['date']]['index'])) for r in rows if r['date'] in old]
+assert sum(any(abs(float(r[c]) - float(old[r['date']][c])) > .3 for c in COLS.values() if c != 'date') for r in rows if r['date'] in old) <= 15, 'the parts of the index have been rewritten'
 assert max(moved, default=0) < 1.5 and sum(m > .3 for m in moved) <= 15, ('history rewritten', max(moved), sum(m > .3 for m in moved))
 with open(f, 'w', newline='') as h:
     w = csv.DictWriter(h, list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)

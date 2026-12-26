@@ -1,7 +1,7 @@
 {
   "name": "financial-stress-index",
   "title": "Financial Stress Index, Daily",
-  "description": "Stress in world financial markets was above average on just one day of 2026, 30 March, up to 23 December, even as oil hit $138. The US Treasury's daily index since 2000, by cause and region.",
+  "description": "Stress in world financial markets was above average on just one day of 2026, 30 March, up to 23 December, even as Brent oil hit $138. The US Treasury's daily index since 2000, by cause and region.",
   "keywords": [
     "financial stress index",
     "OFR FSI",
@@ -15,7 +15,7 @@
     {
       "name": "US-PD",
       "title": "Public domain (US government)",
-      "path": "https://www.usa.gov/government-copyright"
+      "path": "https://www.financialresearch.gov/legal-notices/"
     }
   ],
   "sources": [
@@ -70,7 +70,7 @@
           {
             "name": "share_prices",
             "type": "number",
-            "description": "Part due to share prices compared with company earnings."
+            "description": "Part due to share prices compared with the book value of companies, against the past year."
           },
           {
             "name": "safe_assets",
@@ -109,7 +109,7 @@
   "views": [
     {
       "name": "index",
-      "title": "Financial markets stayed calm in 2026: stress was above average on just one day, 30 March",
+      "title": "Financial stress was above average on just one day of 2026, up to 23 December",
       "description": "The Office of Financial Research's stress index each business day since 2000. Zero is the average level. It peaked at 29 on 10 October 2008, reached 10 in March 2020, and stood at minus 2.3 on 23 December 2026.",
       "resources": [
         "daily"

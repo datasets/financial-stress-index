@@ -11,12 +11,12 @@ factcheck: PENDING
 
 Page: https://datahub.io/core/financial-stress-index
 
-Hook: In 2026 oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December.
+Hook: In 2026 Brent oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December.
 
 One line: Stress in world financial markets, every business day since 2000.
 
 Post (own channels):
-- In 2026 oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December. The US Treasury's daily index since 2000: https://datahub.io/core/financial-stress-index
+- In 2026 Brent oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December. The US Treasury's daily index since 2000: https://datahub.io/core/financial-stress-index
 
 Credit: Source: US Treasury, Office of Financial Research.
 
@@ -27,7 +27,7 @@ Companion story angle: Why did markets shrug off the oil shock of 2026?
 ## bluesky
 
 ```
-In 2026 oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December. The US Treasury's daily index since 2000. {link}
+In 2026 Brent oil hit $138 a barrel, yet financial stress was above average on just one day, 30 March, up to 23 December. The US Treasury's daily index since 2000. {link}
 ```
 
 approve:
