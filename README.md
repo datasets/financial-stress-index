@@ -1,4 +1,4 @@
-In 2026 [Brent oil](https://datahub.io/core/oil-prices) hit $138 a barrel and [US diesel](https://datahub.io/core/us-diesel-prices) set a record before inflation, yet financial markets stayed calm. Stress was above average on one day, 30 March, up to 23 December. This dataset has the US Treasury's daily measure of stress in world financial markets since 2000.
+In 2026 [Brent oil](https://datahub.io/core/oil-prices) hit $138 a barrel and [US diesel](https://datahub.io/core/us-diesel-prices) hit a record price, not counting inflation, yet financial markets stayed calm. Stress was above average on one day, 30 March, up to 23 December. This dataset has the US Treasury's daily measure of stress in world financial markets since 2000.
 
 The index comes from the Treasury's Office of Financial Research. It boils down 33 market measures, such as the extra interest risky firms pay and how much share prices swing, into one number. Zero is the average. Above zero, markets are more strained than usual.
 
